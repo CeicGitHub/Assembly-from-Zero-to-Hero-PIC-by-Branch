@@ -1,12 +1,13 @@
-# 1 "main.S"
+# 1 "introduction.S"
 # 1 "<built-in>" 1
 # 1 "<built-in>" 3
 # 296 "<built-in>" 3
 # 1 "<command line>" 1
 # 1 "<built-in>" 2
-# 1 "main.S" 2
-PROCESSOR 16F877A
+# 1 "introduction.S" 2
 
+
+PROCESSOR 16F877A
 # 1 "C:\\Program Files\\Microchip\\xc8\\v4.00\\pic\\include/xc.inc" 1 3
 
 
@@ -1646,16 +1647,18 @@ stk_offset SET 0
 auto_size SET 0
 ENDM
 # 8 "C:\\Program Files\\Microchip\\xc8\\v4.00\\pic\\include/xc.inc" 2 3
-# 4 "main.S" 2
-
+# 5 "introduction.S" 2
 
 PSECT resetVec,class=CODE,delta=2
 
-resetVec:
-    goto main
-
-
-PSECT code
+goto main
 
 main:
-    goto main
+    movlw 0b1111
+
+loop:
+
+
+    goto loop
+
+END

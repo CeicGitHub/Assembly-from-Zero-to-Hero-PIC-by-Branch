@@ -51,17 +51,17 @@ OBJECTDIR=build/${CND_CONF}/${IMAGE_TYPE}
 DISTDIR=dist/${CND_CONF}/${IMAGE_TYPE}
 
 # Source Files Quoted if spaced
-SOURCEFILES_QUOTED_IF_SPACED=01_wreg.S
+SOURCEFILES_QUOTED_IF_SPACED=introduction.S
 
 # Object Files Quoted if spaced
-OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/01_wreg.o
-POSSIBLE_DEPFILES=${OBJECTDIR}/01_wreg.o.d
+OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/introduction.o
+POSSIBLE_DEPFILES=${OBJECTDIR}/introduction.o.d
 
 # Object Files
-OBJECTFILES=${OBJECTDIR}/01_wreg.o
+OBJECTFILES=${OBJECTDIR}/introduction.o
 
 # Source Files
-SOURCEFILES=01_wreg.S
+SOURCEFILES=introduction.S
 
 
 
@@ -89,21 +89,21 @@ FINAL_IMAGE_NAME_MINUS_EXTENSION=${DISTDIR}/first_steps.X.${IMAGE_TYPE}
 # ------------------------------------------------------------------------------------
 # Rules for buildStep: pic-as-assembler
 ifeq ($(TYPE_IMAGE), DEBUG_RUN)
-${OBJECTDIR}/01_wreg.o: 01_wreg.S  nbproject/Makefile-${CND_CONF}.mk 
+${OBJECTDIR}/introduction.o: introduction.S  nbproject/Makefile-${CND_CONF}.mk 
 	@${MKDIR} "${OBJECTDIR}" 
-	@${RM} ${OBJECTDIR}/01_wreg.o 
+	@${RM} ${OBJECTDIR}/introduction.o 
 	${MP_AS} -mcpu=PIC16F877A -c \
-	-o ${OBJECTDIR}/01_wreg.o \
-	01_wreg.S \
+	-o ${OBJECTDIR}/introduction.o \
+	introduction.S \
 	 -D__DEBUG=1   -mdfp="${DFP_DIR}/xc8"  -msummary=+mem,-psect,-class,-hex,-file,-sha1,-sha256,-xml,-xmlfull -fmax-errors=20 -mwarn=0 -xassembler-with-cpp
 	
 else
-${OBJECTDIR}/01_wreg.o: 01_wreg.S  nbproject/Makefile-${CND_CONF}.mk 
+${OBJECTDIR}/introduction.o: introduction.S  nbproject/Makefile-${CND_CONF}.mk 
 	@${MKDIR} "${OBJECTDIR}" 
-	@${RM} ${OBJECTDIR}/01_wreg.o 
+	@${RM} ${OBJECTDIR}/introduction.o 
 	${MP_AS} -mcpu=PIC16F877A -c \
-	-o ${OBJECTDIR}/01_wreg.o \
-	01_wreg.S \
+	-o ${OBJECTDIR}/introduction.o \
+	introduction.S \
 	  -mdfp="${DFP_DIR}/xc8"  -msummary=+mem,-psect,-class,-hex,-file,-sha1,-sha256,-xml,-xmlfull -fmax-errors=20 -mwarn=0 -xassembler-with-cpp
 	
 endif

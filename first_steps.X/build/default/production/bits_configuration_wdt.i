@@ -1,16 +1,12 @@
-# 1 "main.S"
+# 1 "bits_configuration_wdt.S"
 # 1 "<built-in>" 1
 # 1 "<built-in>" 3
 # 296 "<built-in>" 3
 # 1 "<command line>" 1
 # 1 "<built-in>" 2
-# 1 "main.S" 2
-; Le indica a "pic-as" ensambla este codigo para la arquitectura "PIC16F877A"
-; "PIC16F877A" MCU - 8bits
+# 1 "bits_configuration_wdt.S" 2
+; W working register (registro de trabajo de 8 bits de la cpu)
 PROCESSOR 16F877A
-
-; Esto ocurre antes del "ensamblado" en el "preprocesador"
-; Permite definiciones: PORTB, TRISB STATUS, INTCON, TMR0.. etc
 # 1 "C:\\Program Files\\Microchip\\xc8\\v4.00\\pic\\include/xc.inc" 1 3
 
 
@@ -1650,26 +1646,23 @@ stk_offset SET 0
 auto_size SET 0
 ENDM
 # 8 "C:\\Program Files\\Microchip\\xc8\\v4.00\\pic\\include/xc.inc" 2 3
-# 8 "main.S" 2
+# 4 "bits_configuration_wdt.S" 2
 
-; PSECT -- program section
-; Properties/pic-as linker se configuro como -presetVec=0h
-; Es decir: resetVect en dirección 0x0000
-; El pic despues de un "reset" comienza a ejecutar apartir de 0x0000
+; configuracion_bits para el "watchdog timer", es decir TO=1
+CONFIG WDTE=OFF
+
+; define el vector de reinicio "reset vector" del microcontrolador
+; indica al "compilador" exactamente en que parte de la memoria fisica del pic debe colocarse la 1era instrucción del programa
+; para que al encender el chip sepa donde empezar.
 PSECT resetVec,class=CODE,delta=2
-# 24 "main.S"
+
 resetVec:
     goto main
-# 40 "main.S"
+
 PSECT code
 
 main:
-    goto main
+    movlw 0x0F
 
-
-
-
-
-; PIC16F877A su memoria de programa usa 14 bits de palabra, pero sus registros y ALU trabajan con 8bits: "Arquitectura Harvard/RISC"
-
-; Comentario tradicional de ensamblador
+loop:
+    goto loop

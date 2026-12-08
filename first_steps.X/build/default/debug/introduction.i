@@ -1,16 +1,18 @@
-# 1 "01_wreg.S"
+# 1 "introduction.S"
 # 1 "<built-in>" 1
 # 1 "<built-in>" 3
 # 296 "<built-in>" 3
 # 1 "<command line>" 1
 # 1 "<built-in>" 2
-# 1 "01_wreg.S" 2
+# 1 "introduction.S" 2
 
-; En esta sección se esta cargando un valor de 15 en el Working register
-; Colocar un breakpoint en goto main
-; Observar en SFR's "PCL" y STATUS" previo a cargar W y despues de hacerlo.
+
 
 PROCESSOR 16F877A
+
+
+
+
 # 1 "C:\\Program Files\\Microchip\\xc8\\v4.00\\pic\\include/xc.inc" 1 3
 
 
@@ -1650,16 +1652,31 @@ stk_offset SET 0
 auto_size SET 0
 ENDM
 # 8 "C:\\Program Files\\Microchip\\xc8\\v4.00\\pic\\include/xc.inc" 2 3
-# 8 "01_wreg.S" 2
+# 10 "introduction.S" 2
+
+
+
+
 PSECT resetVec,class=CODE,delta=2
-
-resetVec:
-    goto main
-
-PSECT code
+             goto main
 
 main:
-    movlw 0x0F
+    movlw 0b1111
+    movwf 0x20 ;20h
+    addlw 0F0H ;add "240" value to "W" register the total = "255" in W
+    movwf 0x21 ;now move the value complete "W = 255" to the next address 21h -- register file_map pdf
 
 loop:
+
     goto loop
+
+
+
+
+
+
+; PIC16F877A: Its program memory uses a 14-bit word width, while its registers and ALU operate on 8 bits (Harvard/RISC architecture).
+
+; Traditional comment in assembly
+# 54 "introduction.S"
+END
