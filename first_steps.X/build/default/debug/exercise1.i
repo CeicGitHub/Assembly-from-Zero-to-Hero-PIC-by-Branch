@@ -1,11 +1,14 @@
-# 1 "bits_configuration_wdt.S"
+# 1 "exercise1.S"
 # 1 "<built-in>" 1
 # 1 "<built-in>" 3
 # 296 "<built-in>" 3
 # 1 "<command line>" 1
 # 1 "<built-in>" 2
-# 1 "bits_configuration_wdt.S" 2
-; W working register (registro de trabajo de 8 bits de la cpu)
+# 1 "exercise1.S" 2
+
+
+
+
 PROCESSOR 16F877A
 # 1 "C:\\Program Files\\Microchip\\xc8\\v4.00\\pic\\include/xc.inc" 1 3
 
@@ -1646,23 +1649,26 @@ stk_offset SET 0
 auto_size SET 0
 ENDM
 # 8 "C:\\Program Files\\Microchip\\xc8\\v4.00\\pic\\include/xc.inc" 2 3
-# 4 "bits_configuration_wdt.S" 2
+# 7 "exercise1.S" 2
 
-; configuracion_bits para el "watchdog timer", es decir TO=1
 CONFIG WDTE=OFF
-
-; define el vector de reinicio "reset vector" del microcontrolador
-; indica al "compilador" exactamente en que parte de la memoria fisica del pic debe colocarse la 1era instrucción del programa
-; para que al encender el chip sepa donde empezar.
-PSECT resetVec,class=CODE,delta=2
-
-resetVec:
-    goto main
-
-PSECT code
-
-main:
-    movlw 0x0F
+PSECT resetVec, class=CODE, delta=2, abs, ovrld
 
 loop:
-    goto loop
+    movlw 38h
+    movwf 022H
+    addlw 0C8H
+
+
+    movwf 01FH
+
+endloop:
+
+goto endloop
+
+
+
+
+
+
+END

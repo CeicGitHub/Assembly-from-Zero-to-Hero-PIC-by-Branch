@@ -17,9 +17,9 @@
     <logicalFolder name="SourceFiles"
                    displayName="Source Files"
                    projectFiles="true">
-      <itemPath>main.S</itemPath>
       <itemPath>bits_configuration_wdt.S</itemPath>
       <itemPath>introduction.S</itemPath>
+      <itemPath>exercise1.S</itemPath>
     </logicalFolder>
   </logicalFolder>
   <sourceRootList>
@@ -1114,15 +1114,7 @@
         <pic-as-linker>
         </pic-as-linker>
       </item>
-      <item path="introduction.S" ex="false" overriding="false">
-        <pic-as-assembler>
-        </pic-as-assembler>
-        <pic-as-global>
-        </pic-as-global>
-        <pic-as-linker>
-        </pic-as-linker>
-      </item>
-      <item path="main.S" ex="true" overriding="false">
+      <item path="introduction.S" ex="true" overriding="false">
         <pic-as-assembler>
         </pic-as-assembler>
         <pic-as-global>
@@ -1159,7 +1151,7 @@
       <pic-as-linker>
         <property key="linker-callgraph" value="std"/>
         <property key="linker-checksum" value=""/>
-        <property key="linker-custom-options" value="-presetVec=0h"/>
+        <property key="linker-custom-options" value=""/>
         <property key="linker-fill" value=""/>
         <property key="linker-format-hex-file-for-download" value="false"/>
         <property key="linker-libraries" value=""/>

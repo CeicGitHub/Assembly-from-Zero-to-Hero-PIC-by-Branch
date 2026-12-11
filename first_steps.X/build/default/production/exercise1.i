@@ -1,10 +1,11 @@
-# 1 "introduction.S"
+# 1 "exercise1.S"
 # 1 "<built-in>" 1
 # 1 "<built-in>" 3
 # 296 "<built-in>" 3
 # 1 "<command line>" 1
 # 1 "<built-in>" 2
-# 1 "introduction.S" 2
+# 1 "exercise1.S" 2
+
 
 
 PROCESSOR 16F877A
@@ -1647,18 +1648,18 @@ stk_offset SET 0
 auto_size SET 0
 ENDM
 # 8 "C:\\Program Files\\Microchip\\xc8\\v4.00\\pic\\include/xc.inc" 2 3
-# 5 "introduction.S" 2
+# 6 "exercise1.S" 2
 
-PSECT resetVec,class=CODE,delta=2
-
-goto main
-
-main:
-    movlw 0b1111
+PSECT resetVec, class=CODE, delta=2, abs, ovrld
 
 loop:
 
+    movlw 0b00111000
+    movwf 022H
+    addlw 0C8H
+    movwf 01FH
+endloop:
 
-    goto loop
+goto endloop
 
 END

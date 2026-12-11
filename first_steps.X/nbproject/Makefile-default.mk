@@ -51,17 +51,17 @@ OBJECTDIR=build/${CND_CONF}/${IMAGE_TYPE}
 DISTDIR=dist/${CND_CONF}/${IMAGE_TYPE}
 
 # Source Files Quoted if spaced
-SOURCEFILES_QUOTED_IF_SPACED=introduction.S
+SOURCEFILES_QUOTED_IF_SPACED=exercise1.S
 
 # Object Files Quoted if spaced
-OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/introduction.o
-POSSIBLE_DEPFILES=${OBJECTDIR}/introduction.o.d
+OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/exercise1.o
+POSSIBLE_DEPFILES=${OBJECTDIR}/exercise1.o.d
 
 # Object Files
-OBJECTFILES=${OBJECTDIR}/introduction.o
+OBJECTFILES=${OBJECTDIR}/exercise1.o
 
 # Source Files
-SOURCEFILES=introduction.S
+SOURCEFILES=exercise1.S
 
 
 
@@ -89,21 +89,21 @@ FINAL_IMAGE_NAME_MINUS_EXTENSION=${DISTDIR}/first_steps.X.${IMAGE_TYPE}
 # ------------------------------------------------------------------------------------
 # Rules for buildStep: pic-as-assembler
 ifeq ($(TYPE_IMAGE), DEBUG_RUN)
-${OBJECTDIR}/introduction.o: introduction.S  nbproject/Makefile-${CND_CONF}.mk 
+${OBJECTDIR}/exercise1.o: exercise1.S  nbproject/Makefile-${CND_CONF}.mk 
 	@${MKDIR} "${OBJECTDIR}" 
-	@${RM} ${OBJECTDIR}/introduction.o 
+	@${RM} ${OBJECTDIR}/exercise1.o 
 	${MP_AS} -mcpu=PIC16F877A -c \
-	-o ${OBJECTDIR}/introduction.o \
-	introduction.S \
+	-o ${OBJECTDIR}/exercise1.o \
+	exercise1.S \
 	 -D__DEBUG=1   -mdfp="${DFP_DIR}/xc8"  -msummary=+mem,-psect,-class,-hex,-file,-sha1,-sha256,-xml,-xmlfull -fmax-errors=20 -mwarn=0 -xassembler-with-cpp
 	
 else
-${OBJECTDIR}/introduction.o: introduction.S  nbproject/Makefile-${CND_CONF}.mk 
+${OBJECTDIR}/exercise1.o: exercise1.S  nbproject/Makefile-${CND_CONF}.mk 
 	@${MKDIR} "${OBJECTDIR}" 
-	@${RM} ${OBJECTDIR}/introduction.o 
+	@${RM} ${OBJECTDIR}/exercise1.o 
 	${MP_AS} -mcpu=PIC16F877A -c \
-	-o ${OBJECTDIR}/introduction.o \
-	introduction.S \
+	-o ${OBJECTDIR}/exercise1.o \
+	exercise1.S \
 	  -mdfp="${DFP_DIR}/xc8"  -msummary=+mem,-psect,-class,-hex,-file,-sha1,-sha256,-xml,-xmlfull -fmax-errors=20 -mwarn=0 -xassembler-with-cpp
 	
 endif
@@ -115,13 +115,13 @@ ${DISTDIR}/first_steps.X.${IMAGE_TYPE}.${OUTPUT_SUFFIX}: ${OBJECTFILES}  nbproje
 	@${MKDIR} ${DISTDIR} 
 	${MP_LD} -mcpu=PIC16F877A ${OBJECTFILES_QUOTED_IF_SPACED} \
 	-o ${DISTDIR}/first_steps.X.${IMAGE_TYPE}.${OUTPUT_SUFFIX} \
-	 -D__DEBUG=1   -mdfp="${DFP_DIR}/xc8"  -msummary=+mem,-psect,-class,-hex,-file,-sha1,-sha256,-xml,-xmlfull -Wl,-presetVec=0h -mcallgraph=std -Wl,-Map=${FINAL_IMAGE_NAME_MINUS_EXTENSION}.map -mno-download-hex
+	 -D__DEBUG=1   -mdfp="${DFP_DIR}/xc8"  -msummary=+mem,-psect,-class,-hex,-file,-sha1,-sha256,-xml,-xmlfull -mcallgraph=std -Wl,-Map=${FINAL_IMAGE_NAME_MINUS_EXTENSION}.map -mno-download-hex
 else
 ${DISTDIR}/first_steps.X.${IMAGE_TYPE}.${OUTPUT_SUFFIX}: ${OBJECTFILES}  nbproject/Makefile-${CND_CONF}.mk   
 	@${MKDIR} ${DISTDIR} 
 	${MP_LD} -mcpu=PIC16F877A ${OBJECTFILES_QUOTED_IF_SPACED} \
 	-o ${DISTDIR}/first_steps.X.${IMAGE_TYPE}.${OUTPUT_SUFFIX} \
-	  -mdfp="${DFP_DIR}/xc8"  -msummary=+mem,-psect,-class,-hex,-file,-sha1,-sha256,-xml,-xmlfull -Wl,-presetVec=0h -mcallgraph=std -Wl,-Map=${FINAL_IMAGE_NAME_MINUS_EXTENSION}.map -mno-download-hex
+	  -mdfp="${DFP_DIR}/xc8"  -msummary=+mem,-psect,-class,-hex,-file,-sha1,-sha256,-xml,-xmlfull -mcallgraph=std -Wl,-Map=${FINAL_IMAGE_NAME_MINUS_EXTENSION}.map -mno-download-hex
 endif
 
 
