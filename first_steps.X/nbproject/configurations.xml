@@ -20,6 +20,8 @@
       <itemPath>bits_configuration_wdt.S</itemPath>
       <itemPath>introduction.S</itemPath>
       <itemPath>exercise1.S</itemPath>
+      <itemPath>exercise2</itemPath>
+      <itemPath>example2.S</itemPath>
     </logicalFolder>
   </logicalFolder>
   <sourceRootList>

@@ -51,17 +51,17 @@ OBJECTDIR=build/${CND_CONF}/${IMAGE_TYPE}
 DISTDIR=dist/${CND_CONF}/${IMAGE_TYPE}
 
 # Source Files Quoted if spaced
-SOURCEFILES_QUOTED_IF_SPACED=exercise1.S
+SOURCEFILES_QUOTED_IF_SPACED=exercise1.S example2.S
 
 # Object Files Quoted if spaced
-OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/exercise1.o
-POSSIBLE_DEPFILES=${OBJECTDIR}/exercise1.o.d
+OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/exercise1.o ${OBJECTDIR}/example2.o
+POSSIBLE_DEPFILES=${OBJECTDIR}/exercise1.o.d ${OBJECTDIR}/example2.o.d
 
 # Object Files
-OBJECTFILES=${OBJECTDIR}/exercise1.o
+OBJECTFILES=${OBJECTDIR}/exercise1.o ${OBJECTDIR}/example2.o
 
 # Source Files
-SOURCEFILES=exercise1.S
+SOURCEFILES=exercise1.S example2.S
 
 
 
@@ -97,6 +97,14 @@ ${OBJECTDIR}/exercise1.o: exercise1.S  nbproject/Makefile-${CND_CONF}.mk
 	exercise1.S \
 	 -D__DEBUG=1   -mdfp="${DFP_DIR}/xc8"  -msummary=+mem,-psect,-class,-hex,-file,-sha1,-sha256,-xml,-xmlfull -fmax-errors=20 -mwarn=0 -xassembler-with-cpp
 	
+${OBJECTDIR}/example2.o: example2.S  nbproject/Makefile-${CND_CONF}.mk 
+	@${MKDIR} "${OBJECTDIR}" 
+	@${RM} ${OBJECTDIR}/example2.o 
+	${MP_AS} -mcpu=PIC16F877A -c \
+	-o ${OBJECTDIR}/example2.o \
+	example2.S \
+	 -D__DEBUG=1   -mdfp="${DFP_DIR}/xc8"  -msummary=+mem,-psect,-class,-hex,-file,-sha1,-sha256,-xml,-xmlfull -fmax-errors=20 -mwarn=0 -xassembler-with-cpp
+	
 else
 ${OBJECTDIR}/exercise1.o: exercise1.S  nbproject/Makefile-${CND_CONF}.mk 
 	@${MKDIR} "${OBJECTDIR}" 
@@ -104,6 +112,14 @@ ${OBJECTDIR}/exercise1.o: exercise1.S  nbproject/Makefile-${CND_CONF}.mk
 	${MP_AS} -mcpu=PIC16F877A -c \
 	-o ${OBJECTDIR}/exercise1.o \
 	exercise1.S \
+	  -mdfp="${DFP_DIR}/xc8"  -msummary=+mem,-psect,-class,-hex,-file,-sha1,-sha256,-xml,-xmlfull -fmax-errors=20 -mwarn=0 -xassembler-with-cpp
+	
+${OBJECTDIR}/example2.o: example2.S  nbproject/Makefile-${CND_CONF}.mk 
+	@${MKDIR} "${OBJECTDIR}" 
+	@${RM} ${OBJECTDIR}/example2.o 
+	${MP_AS} -mcpu=PIC16F877A -c \
+	-o ${OBJECTDIR}/example2.o \
+	example2.S \
 	  -mdfp="${DFP_DIR}/xc8"  -msummary=+mem,-psect,-class,-hex,-file,-sha1,-sha256,-xml,-xmlfull -fmax-errors=20 -mwarn=0 -xassembler-with-cpp
 	
 endif
